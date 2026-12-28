@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f6ef"><meta name="referrer" content="no-referrer">
+<title>碰个面 · 朋友聚会选址</title>
+<meta name="description" content="把几个候选地点发给朋友，比较预算、路程和想去程度。选一个谁都不用跑太远的地方。">
+<style>
+:root{--ink:#22223b;--muted:#69697a;--accent:#5740ce;--line:#dfdfe8;--pale:#ede9ff;--orange:#ff7951;--paper:#f7f6ef;--leaf:#d8f68f}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button{background:white;border:1px solid var(--line);border-radius:13px;font-weight:650;padding:10px 16px;transition:transform .14s,background .14s;font-size:14px}button:hover{background:#f2f0ff;transform:translateY(-1px)}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #a68df2;outline-offset:2px}button.prime{background:var(--ink);color:white;border-color:var(--ink)}button.prime:hover{background:#41415e}button.violet{background:var(--accent);border-color:var(--accent);color:white}button.light{background:transparent;border-color:transparent;color:var(--accent);padding:8px;font-weight:650}button.danger{color:#ae362a}a{color:var(--accent)}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,37px);line-height:1.34;letter-spacing:-1px;overflow-wrap:anywhere}h2{font-size:20px;line-height:1.4}small,.muted,.fine{color:var(--muted)}small,.fine{font-size:13px}p{overflow-wrap:anywhere}b,strong{font-weight:700}svg{display:block}.wrap{width:min(1100px,91%);margin:auto}.bar,.row,.actions,.brand,.switch,.route,.score,.head,.info{display:flex;align-items:center;gap:12px}.row,.bar,.head{justify-content:space-between}.bar{height:80px}.brand{font-size:23px;font-weight:850;letter-spacing:-1px;gap:9px}.brand small{border-left:1px solid #ceced7;margin-left:4px;padding-left:14px;font-weight:500;letter-spacing:0}.hero{position:relative;padding:28px 34px;background:#e7e1fe;border-radius:26px;overflow:hidden;isolation:isolate}.hero:before{content:"";position:absolute;inset:0 0 0 40%;background-image:radial-gradient(#c1b4ed 1px,transparent 1px);background-size:16px 16px;mask-image:linear-gradient(90deg,transparent,black);z-index:-2}.hero .art{position:absolute;inset:0 1% 0 auto;height:100%;width:38%;z-index:-1}.hero>div{max-width:66%}.hero p{margin-top:9px;color:#514e70;font-size:14px}.label{font-weight:700;padding:4px 10px;border-radius:8px;background:white;font-size:12px;color:var(--accent);display:inline-block}.hero .label{margin-bottom:10px}.hero .row{justify-content:flex-start;margin-top:19px;flex-wrap:wrap;gap:9px}.hero .light{background:#ffffff80}.head{margin:26px 0 15px;flex-wrap:wrap;gap:10px}.switch{background:#e9e8e1;padding:4px;gap:3px;border-radius:14px}.switch button{min-width:103px;font-size:13px;padding:8px 10px;border:0;background:transparent;color:#595969}.switch button[aria-pressed=true]{background:white;color:var(--accent);box-shadow:0 2px 5px #23213d13}.panel,.choice,.notice,details{border:1px solid var(--line);background:white;border-radius:20px;padding:20px}.notice{background:#fef1e4;color:#833717;border-color:#efd7be;margin-bottom:14px}.tip{font-size:14px;color:#514478;margin:0 0 14px;background:#eeeafa;padding:10px 16px;border-radius:13px}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.choice{min-width:0;display:flex;flex-direction:column}.choice.top{border:2px solid var(--accent);padding:19px;box-shadow:0 4px 0 #dcd6fa}.choice h3{font-size:22px;line-height:1.4;margin:12px 0 6px;overflow-wrap:anywhere}.choice .label{background:#f1f1f4;color:#64657a}.choice.top .label{color:#3f327b;background:var(--leaf)}.choice .cost{font-size:13px;color:#56556a;font-weight:650}.score{justify-content:space-between;gap:7px;margin:7px 0 15px}.score div{flex:1;white-space:nowrap}.score strong{display:block;font-size:21px;font-variant-numeric:tabular-nums}.score small{display:block;font-size:12px}.score i{font-size:12px;font-style:normal;margin-left:3px;font-weight:400}.route{gap:9px;font-size:13px;margin:5px 0}.route span{width:57px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.route b{font-size:12px;text-align:right;min-width:50px}.track{height:9px;flex:1;background:#f1f1f5;border-radius:10px;overflow:hidden}.track i{border-radius:10px;height:100%;display:block}.routes{border-top:1px dashed var(--line);padding:7px 0 12px}.choice .below{margin-top:auto;font-size:13px;color:var(--muted)}.choice .below p{margin:5px 0 12px}.choice button{width:100%;padding:9px}.warn{color:#a4372b}.blocked{background:#fcf8f4}.blocked .label{color:#9a4330;background:#fae0d2}.panel{margin-top:20px}.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:12px;margin-top:14px}.person{padding:13px;background:#f8f8fa;border-radius:14px;min-width:0}.person .row{gap:5px}.person strong{overflow-wrap:anywhere;flex:1}.person i{width:11px;height:11px;display:inline-block;border-radius:50%;margin-right:7px}.person p{font-size:13px;color:var(--muted)}.actions{flex-wrap:wrap;gap:8px}.group-actions{flex-wrap:wrap}details{margin-top:18px;font-size:14px;color:#505369}summary{font-weight:650;cursor:pointer;color:var(--ink)}details p{margin:8px 0 0}footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:25px 0 30px;color:#797989;font-size:12px}dialog{width:min(510px,94vw);max-height:90dvh;border:1px solid var(--line);color:inherit;border-radius:22px;padding:23px;box-shadow:0 14px 60px #14153e27}dialog::backdrop{background:#1c1a375a;backdrop-filter:blur(3px)}dialog h2{font-size:21px}dialog .fine{margin:8px 0 12px}dialog .actions{margin-top:17px}form label,.field{display:block;font-weight:600;font-size:14px;margin:13px 0 5px}input,select,textarea{display:block;width:100%;min-width:0;border:1px solid #d9d9e4;background:#fdfdfd;padding:10px 11px;border-radius:11px;font-size:16px}textarea{resize:vertical;min-height:105px;line-height:1.5}textarea[readonly]{font-size:13px}form .row{gap:9px}.place{display:grid;grid-template-columns:1fr 98px 33px;gap:6px;margin:7px 0;align-items:center}.place button{padding:7px}.vote{display:grid;grid-template-columns:minmax(0,1fr) 86px 103px;gap:8px;margin:9px 0;align-items:center}.vote b{overflow-wrap:anywhere;font-size:14px}.vote small{display:block}.vote select{padding:10px 4px;font-size:14px}.delete{font-weight:550;color:#ad3a2b}.close{font-size:20px;border:none;padding:0 7px}.error{color:#a4372b;margin-top:8px;font-size:14px}.empty{text-align:center;padding:24px 14px}.empty p{margin:7px auto 14px;max-width:440px}.empty h2{margin:8px 0}.pin{font-size:34px;color:var(--accent)}.invitation{max-width:620px;margin:20px auto;padding:25px}.invitation h1{margin:7px 0}.invitation button[type=submit]{width:100%}.invitation .vote{margin:19px 0}.choice small,.hero p,.hero h1{overflow-wrap:anywhere}.screen{line-height:1.9;white-space:pre-line;background:#f0effb;border-radius:13px;padding:15px;margin:15px 0}.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:white;border-radius:14px;padding:10px 17px;z-index:3}.saved{padding:8px 0;border-bottom:1px solid var(--line)}.saved .light{max-width:72%;text-align:left;overflow-wrap:anywhere}
+@media(max-width:930px){.choices{grid-template-columns:repeat(2,1fr)}.hero .art{width:34%}.hero>div{max-width:71%}.brand small{display:none}}
+@media(max-width:650px){.bar{height:66px}.wrap{width:93%}.brand{font-size:20px;gap:5px}.brand svg{width:32px}.bar .actions{gap:3px}.bar button{font-size:13px;padding:8px 11px}.hero{padding:19px 17px;border-radius:19px}.hero>div{max-width:100%}.hero .art{width:33%;height:auto;top:4px;right:0}.hero h1{max-width:76%;font-size:23px}.hero p{font-size:13px;margin-top:7px}.hero .row{margin-top:13px;gap:6px}.hero button,.panel button{font-size:13px;padding:9px 11px}.choices{grid-template-columns:1fr;gap:13px}.head{margin:18px 0 12px}.head h2,.panel h2{font-size:18px}.switch{width:100%}.switch button{min-width:0;flex:1;padding:8px 0}.score{margin-bottom:11px}.choice h3{margin-top:8px;font-size:20px}.choice{padding:16px}.choice.top{padding:15px}.routes{padding-bottom:3px}.panel,details{padding:15px}.tip{font-size:13px}.vote{grid-template-columns:minmax(0,1fr) 73px 92px;gap:6px}.vote b{font-size:13px}.vote select{font-size:13px}.place{grid-template-columns:1fr 77px 35px}dialog{padding:17px}footer{gap:6px}.hero .label{margin-bottom:12px}.bar .light{padding:6px}.invitation{margin-top:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="bar"><div class="brand"><svg viewBox="0 0 48 44" width="43" height="43" aria-hidden="true"><path d="M15 40Q-5 19 5 8A14 14 0 1 1 27 26Z" fill="#ff7951" stroke="#262543" stroke-width="2"/><path d="M33 40Q11 19 22 8A14 14 0 1 1 44 25Z" fill="#a695ff" stroke="#262543" stroke-width="2"/><path d="M27 15v3m9-3v3m-7 4q3 3 6 0M10 15v3m6-3v3" fill="none" stroke="#262543" stroke-width="2.8" stroke-linecap="round"/></svg>碰个面<small>朋友聚会选址</small></div><div class="actions"><button class="light" data-act="history">我的聚会</button><button class="prime" data-act="new">＋ 发起聚会</button></div></nav>
+<main id="main"></main>
+<footer><span id="privacy">聚会保存在本机浏览器，分享前请检查内容。</span><span>碰个面　/　一起出门，少点纠结</span></footer>
+</div>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog><div id="toast" class="toast" role="status" hidden></div>
+<template id="drawing"><svg class="art" viewBox="0 0 430 225" fill="none" aria-hidden="true">
+<path d="M17 200C66 209 123 190 88 161S2 104 73 74s98 95 144 82c35-10 34-55 94-37s66 90 102 73" stroke="#7866c5" stroke-width="3.2" stroke-dasharray="6 10" stroke-linecap="round"/>
+<ellipse cx="180" cy="188" rx="54" ry="8" fill="#b9aae8"/><ellipse cx="288" cy="188" rx="53" ry="8" fill="#b9aae8"/>
+<g stroke="#25243d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M355 25l5 13 13 5-13 5-5 14-5-14-14-5 14-5zM78 106l4 10 10 3-10 4-4 10-4-10-11-4 11-3z" fill="#d8fa91"/>
+<path d="M184 187C156 164 92 105 118 62c19-32 76-36 97-5 32 43-13 106-31 130z" fill="#ff825b"/>
+<path d="M280 187C244 140 214 78 275 61c40-11 74 12 73 48-2 31-38 62-68 78z" fill="#9483f8"/>
+<path d="M129 117q-13 20-33 11m12-6-12 6 6 12M343 125q20 5 27-12m-11 0h11l3 12M211 128q20 30 41 3"/>
+<path d="M165 76v10m27-14v9m84 13v9m26-5v9" stroke-width="7"/>
+<path d="M173 96q13 11 18-3M277 112q6 12 18 4M232 62l-7-12m18 10 6-18m2 27 12-7"/>
+<path d="M159 99l-7 3m46-10 6-1m63 17-6-1m43 12 5 2" stroke="#fff6d6" stroke-width="5"/>
+</g></svg></template>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),main=$('main'),modal=$('modal');
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const example=()=>({id:'sample',title:'周五下班，在哪儿碰面？',places:[['后海小馆',88],['巷口烧鸟',98],['花园露台',129]],people:[
+ {name:'阿梨',cap:120,times:[28,10,24],votes:[2,2,2]},
+ {name:'小林',cap:110,times:[25,16,18],votes:[1,2,1]},
+ {name:'豆豆',cap:150,times:[25,48,22],votes:[2,2,2]}]});
+const modes=['照顾最远的人','总用时最短','最多人想去'], colors=['#7f70ed','#fb8862','#51b89d','#e7b748','#608adc','#cf79af'];
+const validText=(x,n)=>typeof x==='string'&&x.length>0&&x.length<=n&&x.trim()===x&&!/[\u0000-\u001f\u007f]/.test(x);
+const validNum=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
+function validPerson(p,n){return !!p&&validText(p.name,10)&&validNum(p.cap,9999)&&Array.isArray(p.times)&&p.times.length===n&&p.times.every(t=>validNum(t,360))&&Array.isArray(p.votes)&&p.votes.length===n&&p.votes.every(v=>validNum(v,2))}
+function validPlan(g){return !!g&&typeof g.id==='string'&&/^[a-z0-9-]{6,48}$/.test(g.id)&&validText(g.title,28)&&Array.isArray(g.places)&&g.places.length>=2&&g.places.length<=6&&g.places.every(p=>Array.isArray(p)&&p.length===2&&validText(p[0],24)&&validNum(p[1],9999))&&new Set(g.places.map(p=>p[0])).size===g.places.length}
+function validGroup(g){return validPlan(g)&&Array.isArray(g.people)&&g.people.length<=20&&g.people.every(p=>validPerson(p,g.places.length))&&new Set(g.people.map(p=>p.name)).size===g.people.length}
+function rank(g,mode){
+ if(!g.people.length)return [];
+ return g.places.map(([name,price],j)=>{
+ const times=g.people.map(p=>p.votes[j]===0?0:p.times[j]),low=g.people.filter(p=>p.cap<price),no=g.people.filter(p=>p.votes[j]===0);
+ return {j,name,price,times,low,no,ok:!low.length&&!no.length,peak:Math.max(...times),sum:times.reduce((a,b)=>a+b,0),likes:g.people.filter(p=>p.votes[j]===2).length}
+ }).sort((a,b)=>Number(b.ok)-Number(a.ok)||([a.peak-b.peak,a.sum-b.sum,b.likes-a.likes][mode])||a.peak-b.peak||a.sum-b.sum||b.likes-a.likes||a.price-b.price||a.j-b.j)
+}
+function summary(g,r){
+ const longest=g.people.filter((_,i)=>r.times[i]===r.peak).map(p=>p.name).join('、');
+ return ['【'+g.title+'】','建议去「'+r.name+'」 · 人均约 '+r.price+' 元',g.people.map((p,i)=>p.name+' '+r.times[i]+' 分钟').join('，'),'单程最久 '+r.peak+' 分钟（'+longest+'），合计 '+r.sum+' 分钟。',r.likes+' 人想去，符合 '+g.people.length+' 人的预算和意愿。'].join('\n')
+}
+function encode(x){const bytes=new TextEncoder().encode(JSON.stringify(x));return btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')}
+function decode(x){if(x.length>5000||!/^[A-Za-z0-9_-]+$/.test(x))throw Error();return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(x.replaceAll('-','+').replaceAll('_','/')),x=>x.charCodeAt(0))))}
+function invitation(g){return encode({id:g.id,title:g.title,places:g.places})}
+function unpackReply(input,g){let m=input.match(/MEET1-([a-zA-Z0-9_-]+)/);if(!m)throw Error();let r=decode(m[1]);if(r.id!==g.id||!validPerson(r.p,g.places.length))throw Error();return r.p}
+const KEY='penggemian-local-v1';
+let mine=[],group=example(),mode=0,guest=false,toastTimer;
+function warnLocal(){$('privacy').textContent='浏览器未能保存这次变更，请先复制结果再离开。'}
+try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(a))mine=a.filter(validGroup);if(mine.length)group=mine[0]}catch{warnLocal()}
+function remember(){try{localStorage.setItem(KEY,JSON.stringify(mine))}catch{warnLocal()}}
+function save(){if(group.id!=='sample'){mine=[group,...mine.filter(x=>x.id!==group.id)];remember()}paint()}
+function toast(s){clearTimeout(toastTimer);$('toast').textContent=s;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,2800)}
+function openBox(title,html){modal.innerHTML='<div class="row"><h2 id="modalTitle">'+title+'</h2><button class="close" aria-label="关闭" data-act="close">×</button></div>'+html+'<p id="errmsg" class="error" role="alert"></p>';if(!modal.open)modal.showModal();modal.scrollTop=0}
+const btn=(act,label,cls='',i='')=>'<button type="button" data-act="'+act+'" data-i="'+i+'" class="'+cls+'">'+label+'</button>';
+function copyBox(title,str,hint){
+ openBox(title,'<p class="fine">'+hint+'</p><textarea id="copydata" aria-label="待复制的内容" readonly></textarea><div class="actions">'+btn('copy','复制到剪贴板','prime')+btn('close','完成')+'</div>');
+ $('copydata').value=str;
+}
+async function copy(){let field=$('copydata');try{await navigator.clipboard.writeText(field.value);$('errmsg').textContent='已复制，去聊天窗口粘贴就好。'}catch{field.focus();field.select();$('errmsg').textContent='已选中文字，请手动复制。'}}
+function showChoices(g){
+ if(!g.people.length)return '<div class="panel empty"><div class="pin">◎</div><h2>先收集大家的想法</h2><p class="muted">候选地点有 '+g.places.map(x=>esc(x[0])).join('、')+'。可以先填自己的一份，也可以发链接请朋友填写。</p>'+btn('person','填我的选择','prime')+'</div>';
+ const rs=rank(g,mode),ok=rs.filter(x=>x.ok),first=ok[0],peak=Math.max(1,...rs.map(x=>x.peak));
+ let info='';
+ if(!first)info='<div class="notice"><b>还没有大家都能接受的地点。</b>看看下方每处的预算或意愿冲突，修改个人选择或换一批地点重新发起。</div>';
+ else if(g.people.length===1)info='<p class="tip">目前只有 1 份回答，再加一位朋友就能比较大家的路程。</p>';
+ else {
+ const short=rank(g,1)[0],fair=rank(g,0)[0];
+ let msg='';
+ if(short.j!==fair.j)msg='去「'+esc(fair.name)+'」比去「'+esc(short.name)+'」合计多花 <b>'+(fair.sum-short.sum)+' 分钟</b>，但最久的单程能少 <b>'+(short.peak-fair.peak)+' 分钟</b>。';
+ else msg='「'+esc(fair.name)+'」让大家的总用时最短，最远的朋友也不用多跑路。';
+ if(ok.length===1)msg='只有「'+esc(first.name)+'」同时符合每个人的预算和意愿。';
+ if(mode===2)msg='「'+esc(first.name)+'」有 '+first.likes+' 人想去，'+(g.people.length-first.likes)+' 人都可以。'+(first.peak>fair.peak?'比照顾最远朋友的方案多花 '+(first.peak-fair.peak)+' 分钟单程。':'');
+ info='<p class="tip">'+msg+'</p>'
+ }
+ const cards=rs.map(r=>{
+ const top=r===first;
+ let why=!r.ok?[r.low.length?'超出 '+r.low.length+' 人预算':'',r.no.length?r.no.length+' 人不方便去':''].filter(Boolean).join('，'):top?['最长单程最短','大家的总用时最短','想去的人数最多'][mode]:'符合所有人的预算和意愿';
+ return '<article class="choice '+(top?'top':r.ok?'':'blocked')+'"><div class="row"><span class="label">'+(top?'✦ 推荐首选':r.ok?'备选':'有冲突')+'</span><span class="cost">约 ¥'+r.price+' / 人</span></div><h3>'+esc(r.name)+'</h3><div class="score"><div><small>最长单程</small><strong>'+r.peak+'<i>分钟</i></strong></div><div><small>合计用时</small><strong>'+r.sum+'<i>分钟</i></strong></div><div><small>想去</small><strong>'+r.likes+'<i> / '+g.people.length+' 人</i></strong></div></div><div class="routes">'+g.people.map((p,i)=>'<div class="route"><span title="'+esc(p.name)+'">'+esc(p.name)+'</span><div class="track"><i style="width:'+100*r.times[i]/peak+'%;background:'+colors[i%colors.length]+'"></i></div><b>'+(p.votes[r.j]===0?'不方便':r.times[i]+' 分')+'</b></div>').join('')+'</div><div class="below"><p class="'+(r.ok?'':'warn')+'">'+why+'</p>'+(r.ok?btn('result','复制聚会方案',top?'violet':'',r.j):btn('why','查看冲突','',r.j))+'</div></article>'
+ }).join('');
+ return '<div class="head"><h2>怎么选更合适？</h2><div class="switch" aria-label="选择排序方式">'+modes.map((m,i)=>'<button data-act="mode" data-i="'+i+'" aria-pressed="'+(i===mode)+'">'+m+'</button>').join('')+'</div></div>'+info+'<div class="choices">'+cards+'</div>'
+}
+function paint(){
+ const g=group,demo=g.id==='sample';
+ main.innerHTML='<section class="hero">'+$('drawing').innerHTML+'<div><span class="label">'+(demo?'示例聚会 · 可修改':'我的聚会')+'　/　'+g.people.length+' 人已填　'+g.places.length+' 个地点</span><h1>'+esc(g.title)+'</h1><p>把地点发给朋友，收回每个人的路程、预算和意愿，一起选个好去处。</p><div class="row">'+btn('invite','邀请朋友 ↗','prime')+btn('import','导入回复')+btn('person','＋ 手动填写','light')+'</div></div></section>'+
+ showChoices(g)+'<section class="panel"><div class="row group-actions"><h2>大家的选择</h2>'+btn('new','换一组地点','light')+'</div><div class="people">'+g.people.map((p,i)=>'<article class="person"><div class="row"><strong><i style="background:'+colors[i%colors.length]+'"></i>'+esc(p.name)+'</strong>'+btn('person','编辑','light',i)+'</div><p>预算 ≤ ¥'+p.cap+' / 人</p><p>'+g.places.map(([n],j)=>esc(n)+' · '+['不方便','都可以','想去'][p.votes[j]]).join('　')+'</p></article>').join('')+'</div>'+(demo?'<p class="fine" style="margin-top:12px">示例使用虚构地点和时间，修改仅供体验。点击「发起聚会」保存自己的方案。</p>':'')+'</section>'+
+ '<details><summary>怎么和朋友一起用？推荐怎么算？</summary><p>① 发起人填 2–6 个候选地点和人均花费，把邀请链接发到群里。朋友填好预计单程时间、预算和意愿，把回复码发给你。</p><p>② 回到发起时的同一浏览器，逐条导入回复。也可在同一设备上手动添加，最多 20 人。链接不包含其他人的回答，回复码包含个人填写内容，请私发。没有实时同步。</p><p>③ 只要有一人超预算或不方便去，该地点就不参加推荐。其余地点可以比较最长单程、总用时或想去人数。平局时依次比较最长单程、总用时、意愿票数与人均价格，仍相同则保留输入顺序。</p><p>这里只比较大家自己预估的分钟数。无需提供住址，路程请先用地图估算。清除浏览器数据会删除本机记录。</p></details>'
+}
+function placeRow(){
+ const d=document.createElement('div');d.className='place';
+ d.innerHTML='<input aria-label="地点名称" maxlength="24" required placeholder="商圈或店名"><input aria-label="人均费用" type="number" inputmode="numeric" min="0" max="9999" placeholder="元" required><button type="button" aria-label="移除候选" class="light">−</button>';
+ d.querySelector('button').onclick=()=>{if($('options').children.length<=2){$('errmsg').textContent='至少保留两个地点。';return}d.remove();$('errmsg').textContent=''};
+ $('options').append(d)
+}
+function start(){
+ openBox('发起一次聚会','<form id="create"><p class="fine">适合聚餐、喝咖啡、逛展或周末出游。每次可比较 2–6 个地点。</p><label for="subject">聚会主题</label><input maxlength="28" id="subject" required placeholder="例如 周六的老友小聚"><div class="row"><b class="field">候选地点</b><b class="field">预计人均（元）</b></div><div id="options"></div>'+btn('place','＋ 再加一个地点','light')+'<p class="fine">只需昵称和大致路程，无需填写住址。候选地点确认后如要更换，请重新发起。</p><button type="submit" class="prime">创建聚会</button></form>');
+ placeRow();placeRow();
+ $('create').onsubmit=e=>{
+ e.preventDefault();const places=Array.from($('options').children,d=>[d.children[0].value.trim(),+d.children[1].value]);
+ const fresh={id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10),title:$('subject').value.trim(),places,people:[]};
+ if(!validGroup(fresh)){$('errmsg').textContent='请填写聚会主题和不同的地点名称。';return}
+ group=fresh;mode=0;guest=false;history.replaceState(null,'',location.pathname);modal.close();save();window.scrollTo(0,0)
+ }
+}
+function ballot(p){
+ return '<form id="ballot"><div class="row"><label style="flex:1">你的昵称<input id="who" required maxlength="10" placeholder="群内昵称" value="'+esc(p?.name||'')+'"></label><label style="flex:1">预算上限（元）<input id="cap" min="0" max="9999" type="number" inputmode="numeric" required placeholder="人均预算" value="'+(p?.cap??'')+'"></label></div><p class="fine">填写从你出发到每个地点的预计单程分钟数。不方便去的地点可留空。</p><div class="vote"><small>地点 / 人均</small><small>单程（分）</small><small>意愿</small></div>'+
+ group.places.map(([name,price],j)=>'<div class="vote"><b>'+esc(name)+'<small>¥'+price+' / 人</small></b><input type="number" id="time'+j+'" aria-label="地点 '+(j+1)+' 的单程时间" min="0" max="360" inputmode="numeric" placeholder="分钟" value="'+(p?.times[j]??'')+'"><select aria-label="地点 '+(j+1)+' 的意愿" id="vote'+j+'">'+['不方便','都可以','想去'].map((t,k)=>'<option value="'+k+'" '+((p?.votes[j]??1)===k?'selected':'')+'>'+t+'</option>').join('')+'</select></div>').join('')+'<div class="actions"><button class="violet" type="submit">'+(guest?'生成我的回复码':'保存选择')+'</button></div></form>'
+}
+function connectBallot(i){
+ $('ballot').onsubmit=e=>{
+ e.preventDefault();let times=[],votes=[];
+ for(let j=0;j<group.places.length;j++){
+ const t=$('time'+j).value,v=+$('vote'+j).value;
+ if(!t&&v!==0){$(guest?'guesterror':'errmsg').textContent='请补充第 '+(j+1)+' 个地点的单程时间。';return}
+ times.push(+t);votes.push(v)
+ }
+ let p={name:$('who').value.trim(),cap:+$('cap').value,times,votes};
+ if(!validPerson(p,group.places.length)){$(guest?'guesterror':'errmsg').textContent='请检查昵称、时间和预算。';return}
+ if(guest){$('guesterror').textContent='';copyBox('发给聚会发起人','MEET1-'+encode({id:group.id,p}),'将回复码私发给朋友，由对方导入。回复码含昵称、路程、预算和意愿，未自动发送。');return}
+ if(group.people.some((v,k)=>v.name===p.name&&k!==i)){$(guest?'guesterror':'errmsg').textContent='这个昵称已使用，请换一个或编辑原来的选择。';return}
+ if(i===-1)group.people.push(p);else group.people[i]=p;
+ modal.close();save();toast('已更新推荐')
+ }
+}
+function fill(i){
+ if(i===-1&&group.people.length>=20){toast('这次聚会已达到 20 人上限。');return}
+ openBox(i===-1?'添加一位朋友':'编辑选择',ballot(group.people[i])+(i>=0?btn('remove','移除这份回答','light danger',i):''));connectBallot(i)
+}
+function receive(){
+ openBox('导入朋友的回复','<p class="fine">粘贴一位朋友发来的完整回复码，导入前可以核对内容。</p><textarea aria-label="回复码" id="reply" placeholder="MEET1-…"></textarea><div class="actions">'+btn('parse','预览回复','prime')+'</div>')
+}
+function preview(){
+ let p;try{p=unpackReply($('reply').value,group)}catch{$('errmsg').textContent='请检查回复码是否完整、是否来自本次聚会。';return}
+ let i=group.people.findIndex(x=>x.name===p.name);
+ if(i<0&&group.people.length>=20){$('errmsg').textContent='已达 20 人上限。';return}
+ openBox('核对回答','<p class="screen">'+esc(p.name)+' · 预算 '+p.cap+' 元\n'+group.places.map(([n],j)=>esc(n)+'　'+(p.votes[j]?p.times[j]+' 分钟 · ':'')+['不方便','都可以','想去'][p.votes[j]]).join('\n')+'</p><button id="merge" class="prime">'+(i>=0?'替换同名回答':'确认导入')+'</button>');
+ $('merge').onclick=()=>{if(i>=0)group.people[i]=p;else group.people.push(p);modal.close();save();toast('已导入并重新排序')}
+}
+function home(){guest=false;history.replaceState(null,'',location.pathname);modal.close();mode=0;paint();window.scrollTo(0,0)}
+function saved(){
+ openBox('我的聚会','<p class="fine">仅显示当前浏览器创建的聚会。</p>'+mine.map((g,i)=>'<div class="saved row">'+btn('load',esc(g.title)+' · '+g.people.length+' 人','light',i)+btn('delete','删除','delete',i)+'</div>').join('')+'<div class="actions">'+btn('sample','体验示例')+btn('new','＋ 发起聚会','prime')+'</div>')
+}
+function clickAction(act,i){
+ switch(act){
+ case 'new':start();break;
+ case 'place':if($('options').children.length<6){placeRow();$('errmsg').textContent=''}else $('errmsg').textContent='最多 6 个候选地点。';break;
+ case 'close':modal.close();break;
+ case 'copy':copy();break;
+ case 'mode':mode=i;paint();break;
+ case 'person':fill(i);break;
+ case 'remove':if(confirm('移除这位朋友的回答？')){group.people.splice(i,1);modal.close();save()}break;
+ case 'result':{const r=rank(group,mode).find(d=>d.j===i);if(r&&r.ok)copyBox('把方案发到群里',summary(group,r),'包含昵称和路程，不含个人预算。复制后可直接粘贴到群聊。');break}
+ case 'why':{const r=rank(group,mode).find(d=>d.j===i);openBox('哪里不合适？','<p class="screen">'+esc(r.name)+' · 人均 '+r.price+' 元\n'+r.low.map(p=>esc(p.name)+' 的预算还差 '+(r.price-p.cap)+' 元。').concat(r.no.map(p=>esc(p.name)+' 不方便去。')).join('\n')+'</p>'+btn('close','知道了','prime'));break}
+ case 'invite':copyBox('请朋友填一份',location.origin+location.pathname+'#join='+invitation(group),'复制链接给朋友，邀请里只包含主题、候选地点和价格。收到回复码后，在这里点「导入回复」。'+(group.id==='sample'?'这是体验示例，正式使用请先发起聚会。':''));break;
+ case 'import':receive();break;
+ case 'parse':preview();break;
+ case 'history':saved();break;
+ case 'load':group=mine[i];home();break;
+ case 'sample':group=example();home();break;
+ case 'delete':if(confirm('删除本机保存的这次聚会？')){const del=mine.splice(i,1)[0];if(group===del){group=mine[0]||example();home()}remember();saved()}break;
+ }
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(b)clickAction(b.dataset.act,b.dataset.i===''?-1:+b.dataset.i)});
+function boot(){
+ if(!location.hash.startsWith('#join=')){guest=false;group=mine[0]||example();paint();return}
+ try{
+ const plan=decode(location.hash.slice(6));if(!validPlan(plan))throw Error();
+ guest=true;group={...plan,people:[]};
+ main.innerHTML='<section class="panel invitation"><span class="label">你收到一张聚会邀请</span><h1>'+esc(group.title)+'</h1><p class="fine">填完后，请把回复码私发给邀请你的人。无需注册或提供地址。</p>'+ballot(null)+'<p id="guesterror" class="error" role="alert"></p></section>';
+ connectBallot(-1)
+ }catch{guest=false;main.innerHTML='<div class="panel empty">邀请链接不完整，请朋友重新分享。<p>'+btn('sample','先试试示例')+'</p></div>'}
+}
+window.addEventListener('hashchange',()=>{modal.close();boot()});boot()
+</script>
+</body></html>
