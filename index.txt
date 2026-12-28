@@ -2,7 +2,7 @@
 2:I[4350,[],""]
 3:I[7652,[],""]
 4:I[5135,[],"ClientPageRoot"]
-5:I[8493,["974","static/chunks/app/page-32f32b473fcd39e8.js"],"default"]
+5:I[8493,["974","static/chunks/app/page-ec03568d9224f2f1.js"],"default"]
 8:I[4263,[],"OutletBoundary"]
 9:"$Sreact.suspense"
 b:I[4263,[],"ViewportBoundary"]
@@ -14,4 +14,4 @@ f:I[9718,[],"default",1]
 7:"$0:f:0:1:1:children:0:props:children:0:props:serverProvidedParams:params"
 c:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
 a:null
-e:[["$","title","0",{"children":"鲁定平 · AI 产品经理"}],["$","meta","1",{"name":"description","content":"鲁定平的个人作品集：AI Agent、LLM + 检索增强、多模态 AIGC 与产品 0→1。"}],["$","meta","2",{"property":"og:title","content":"鲁定平 · AI 产品经理"}],["$","meta","3",{"property":"og:description","content":"AI Agent、LLM + 检索增强、多模态 AIGC 与产品 0→1。"}],["$","meta","4",{"property":"og:image","content":"https://felicialul.github.io/ludingping-portfolio/og.png"}],["$","meta","5",{"property":"og:type","content":"website"}],["$","meta","6",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","7",{"name":"twitter:title","content":"鲁定平 · AI 产品经理"}],["$","meta","8",{"name":"twitter:description","content":"AI Agent、LLM + 检索增强、多模态 AIGC 与产品 0→1。"}],["$","meta","9",{"name":"twitter:image","content":"https://felicialul.github.io/ludingping-portfolio/og.png"}]]
+e:[["$","title","0",{"children":"鲁定平 · AI 产品经理"}],["$","meta","1",{"name":"description","content":"鲁定平的个人作品集：电商导购、个性化推荐、智能决策与英文口语陪练 SpeakBase。"}],["$","meta","2",{"property":"og:title","content":"鲁定平 · AI 产品经理"}],["$","meta","3",{"property":"og:description","content":"电商导购、个性化推荐、智能决策与英文口语陪练 SpeakBase。"}],["$","meta","4",{"property":"og:image","content":"https://felicialul.github.io/ludingping-portfolio/og.png"}],["$","meta","5",{"property":"og:type","content":"website"}],["$","meta","6",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","7",{"name":"twitter:title","content":"鲁定平 · AI 产品经理"}],["$","meta","8",{"name":"twitter:description","content":"电商导购、个性化推荐、智能决策与英文口语陪练 SpeakBase。"}],["$","meta","9",{"name":"twitter:image","content":"https://felicialul.github.io/ludingping-portfolio/og.png"}]]
